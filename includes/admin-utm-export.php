@@ -150,8 +150,7 @@ function kt_handle_utm_export() {
 			'source'   => isset( $_POST['utm_source_f'] ) ? sanitize_text_field( wp_unslash( $_POST['utm_source_f'] ) ) : '',
 		)
 	);
-	$stats  = get_option( KT_STATS_OPT, array() );
-	$sheets = kt_build_utm_export_sheets( is_array( $stats ) ? $stats : array(), $view );
+	$sheets = kt_build_utm_export_sheets( kt_get_combined_stats(), $view );
 	$stamp  = kt_get_site_date_str( 0 );
 
 	nocache_headers();

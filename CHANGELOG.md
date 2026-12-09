@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.7.0] - 2026-12-09
+### Changed
+- **Totals now include archived statistics:** archiving a district no longer removes its numbers from the summary cards, the 14-day chart, the UTM table and its Excel export, or the HTML/CSV reports and weekly e-mail. Statistics archived before this update are counted again automatically.
+- The district table still shows only the counters since the last archive, and the low-conversion alert still looks at those only.
+- Period reports (7/14/30 days) list an archived district only if it had activity in the period.
+- Records deleted from the archive (by hand, or the oldest beyond 400) are no longer counted.
+
 ## [4.6.0] - 2026-11-26
 ### Added
 - **UTM traffic table:** every column header is now a sort link (click again to flip the direction), and a **Group by** selector adds up the rows per district, source, medium or campaign. Filters for a single district and/or source are available too.

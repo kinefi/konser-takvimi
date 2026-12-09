@@ -75,6 +75,7 @@ Biletinial gibi bilet platformları kendi bağlantılarını zaten etiketler; gi
 - İlçe satırındaki **Arşivle & sıfırla** (veya **Tümünü Arşivle & Sıfırla**) sayıları (toplamlar, günlük veri, UTM satırları) arşive kopyalar ve temiz bir sayımla başlar. Hiçbir şey doğrudan silinmez.
 - **Otomatik:** günlük bir görev, bir ilçenin tüm konserleri bittikten bir gün sonra istatistiklerini arşivler ve sıfırlar. Yaklaşan konseri olan ilçelere dokunulmaz. **Ayarlar → İstatistik arşivi** bölümünden kapatılabilir.
 - Her arşiv kaydı, ilçenin önceki arşivinden (veya ilk kaydından) arşivlendiği güne kadar olan dönemi kapsar. Günlük ayrıntı saklama ayarıyla (30/90/180 gün) sınırlıdır; toplamlar tüm dönemi kapsar.
+- **Toplamlar arşivi içerir:** özet kutuları, 14 günlük grafik, UTM tablosu, dışa aktarımlar, raporlar ve haftalık e-posta canlı ve arşivlenen sayıları birlikte toplar. Yalnızca ilçe tablosu ve düşük dönüşüm uyarısı son arşivlemeden sonraki sayaçları kullanır.
 - **Geri yükle**, kaydı ilçenin canlı sayaçları olarak geri koyar (yalnızca ilçenin canlı kaydı yokken). **Sil** kalıcı olarak kaldırır. En fazla 400 kayıt saklanır; fazlasında en eskiler silinir.
 
 ## Gizlilik

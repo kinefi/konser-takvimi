@@ -86,6 +86,7 @@ Statistics belong to a district (the page slug), not to a single concert. To sta
 - **Archive & reset** on a district row (or **Archive & reset all**) copies the numbers (totals, daily data, UTM rows) to the archive and starts a clean count. Nothing is deleted outright.
 - **Automatic:** a daily job archives and resets a district one day after all of its concerts have ended. Districts that still have an upcoming concert are skipped. Switch it off under **Settings → İstatistik arşivi**.
 - Each archive record covers the period from the district's previous archive (or first record) to the day it was archived. Daily detail is limited by the retention setting (30/90/180 days); totals cover the whole period.
+- **Totals include the archive:** the summary cards, 14-day chart, UTM table, exports, reports and weekly e-mail add live and archived numbers together. Only the district table and the low-conversion alert use the counters since the last archive.
 - **Restore** puts a record back as the district's live counters (only while the district has no live row). **Delete** removes it permanently. At most 400 records are kept; the oldest are dropped beyond that.
 
 ## Privacy

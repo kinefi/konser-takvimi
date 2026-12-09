@@ -16,6 +16,51 @@ function kt_get_stats_archive() {
 }
 
 /**
+ * Live statistics plus every archived snapshot, added up per district. Use this for totals, charts and reports;
+ * use the live option alone for "current counters since the last reset". Read-only: never store the result.
+ * Deleted archive entries (by hand or beyond KT_STATS_ARCHIVE_MAX) are no longer counted.
+ */
+function kt_get_combined_stats() {
+	$combined = array();
+	foreach ( kt_get_stats_archive() as $entry ) {
+		if ( isset( $entry['key'] ) && ! empty( $entry['row'] ) && is_array( $entry['row'] ) ) {
+			$key              = (string) $entry['key'];
+			$combined[ $key ] = kt_add_stats_rows( isset( $combined[ $key ] ) ? $combined[ $key ] : array(), $entry['row'] );
+		}
+	}
+
+	// Live rows last, so the current page title wins.
+	$live = get_option( KT_STATS_OPT, array() );
+	foreach ( is_array( $live ) ? $live : array() as $key => $row ) {
+		if ( is_array( $row ) ) {
+			$combined[ $key ] = kt_add_stats_rows( isset( $combined[ $key ] ) ? $combined[ $key ] : array(), $row );
+		}
+	}
+	return $combined;
+}
+
+/**
+ * Adds one statistics row to another: counters (integers) are summed, nested data (daily, UTM, sessions) is merged
+ * recursively, texts are taken from the later row. "since" keeps the earliest date, "updated" the latest time.
+ */
+function kt_add_stats_rows( $sum, $row ) {
+	foreach ( $row as $field => $value ) {
+		if ( is_array( $value ) ) {
+			$sum[ $field ] = kt_add_stats_rows( isset( $sum[ $field ] ) && is_array( $sum[ $field ] ) ? $sum[ $field ] : array(), $value );
+		} elseif ( is_int( $value ) ) {
+			$sum[ $field ] = ( isset( $sum[ $field ] ) ? intval( $sum[ $field ] ) : 0 ) + $value;
+		} elseif ( 'since' === $field && ! empty( $sum[ $field ] ) ) {
+			$sum[ $field ] = min( $sum[ $field ], $value );
+		} elseif ( 'updated' === $field && ! empty( $sum[ $field ] ) ) {
+			$sum[ $field ] = max( $sum[ $field ], $value );
+		} elseif ( '' !== $value || ! isset( $sum[ $field ] ) ) {
+			$sum[ $field ] = $value;
+		}
+	}
+	return $sum;
+}
+
+/**
  * First day a live statistics row covers: its "since" date, or the oldest day of daily data, or an empty string.
  */
 function kt_stats_period_start( $row ) {

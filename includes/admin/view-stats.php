@@ -70,6 +70,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 				}
 			);
 
+			// Totals, chart and UTM include archived statistics; the district table shows live counters only.
+			$combined = kt_get_combined_stats();
+
 			$today_visitors = 0;
 			$total_visitors = 0;
 			$total_views    = 0;
@@ -78,7 +81,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			$total_seconds  = 0;
 			$duration_count = 0;
 
-			foreach ( $stats as $st ) {
+			foreach ( $combined as $st ) {
 				$total_views    += isset( $st['views'] ) ? intval( $st['views'] ) : 0;
 				$total_visitors += isset( $st['visitors'] ) ? intval( $st['visitors'] ) : 0;
 				$total_clicks   += isset( $st['clicks'] ) ? intval( $st['clicks'] ) : 0;
@@ -112,7 +115,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 				),
 			);
 
-			foreach ( $stats as $d_key => $st_item ) {
+			// Live districts first (in table order), then districts that only exist in the archive.
+			$chart_stats = array_replace( $stats, $combined );
+
+			foreach ( $chart_stats as $d_key => $st_item ) {
 				$series_vis = array();
 				$series_v   = array();
 				$series_c   = array();
@@ -148,6 +154,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			?>
 
 			<div style="max-width: 1280px; margin-top: 20px;">
+				<p class="description"><?php echo esc_html__( 'Özet kutuları, grafik, UTM tablosu ve indirilen raporlar arşivlenen istatistikleri de içerir. İlçe tablosu yalnızca son arşivlemeden sonraki sayaçları gösterir.', 'konser-takvimi' ); ?></p>
 				<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 20px;">
 					<div style="background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #0284c7; border-radius: 4px; padding: 14px 16px;">
 						<div style="font-size: 12px; color: #50575e; font-weight: 600;"><?php echo esc_html__( 'Bugünkü Tekil Ziyaretçi', 'konser-takvimi' ); ?></div>
@@ -190,7 +197,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							</div>
 							<select id="kt-chart-district-select" aria-label="<?php echo esc_attr__( 'İlçe Filtresi', 'konser-takvimi' ); ?>">
 								<option value="all"><?php echo esc_html__( 'Tüm İlçeler (Toplam)', 'konser-takvimi' ); ?></option>
-								<?php foreach ( $stats as $d_key => $st_item ) : ?>
+								<?php foreach ( $chart_stats as $d_key => $st_item ) : ?>
 									<option value="<?php echo esc_attr( $d_key ); ?>">
 										<?php echo esc_html( isset( $st_item['label'] ) ? $st_item['label'] : $d_key ); ?>
 									</option>
@@ -221,7 +228,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<option value="html"><?php echo esc_html__( 'Görsel Rapor (HTML / Yazdır & PDF)', 'konser-takvimi' ); ?></option>
 							<option value="csv"><?php echo esc_html__( 'Excel Tablosu (.csv)', 'konser-takvimi' ); ?></option>
 						</select>
-						<input type="submit" name="kt_download_report_action" class="button button-primary" value="<?php echo esc_attr__( 'Raporu İndir', 'konser-takvimi' ); ?>" <?php disabled( empty( $stats ) ); ?>>
+						<input type="submit" name="kt_download_report_action" class="button button-primary" value="<?php echo esc_attr__( 'Raporu İndir', 'konser-takvimi' ); ?>" <?php disabled( empty( $combined ) ); ?>>
 						<input type="submit" name="kt_reset_stats" class="button" style="color: #b32d2e; margin-left: 6px;" value="<?php echo esc_attr__( 'Tümünü Arşivle & Sıfırla', 'konser-takvimi' ); ?>" <?php disabled( empty( $stats ) ); ?> onclick="return confirm(<?php echo esc_attr( wp_json_encode( __( 'Tüm ilçelerin istatistikleri arşive taşınacak ve sayaçlar sıfırlanacak. Arşiv sekmesinden geri yükleyebilirsiniz. Devam edilsin mi?', 'konser-takvimi' ) ) ); ?>);">
 					</form>
 				</div>
@@ -334,7 +341,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</form>
 
 				<?php
-				$utm_all_rows = kt_get_utm_report_rows( $stats );
+				$utm_all_rows = kt_get_utm_report_rows( $combined );
 				$utm_view     = kt_normalize_utm_view( // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only table view; every value is sanitized and whitelisted.
 					array(
 						'group'    => isset( $_GET['utm_group'] ) ? sanitize_text_field( wp_unslash( $_GET['utm_group'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only table view; sanitized and whitelisted in kt_normalize_utm_view().
@@ -344,7 +351,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						'source'   => isset( $_GET['utm_source_f'] ) ? sanitize_text_field( wp_unslash( $_GET['utm_source_f'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only table view; sanitized and whitelisted in kt_normalize_utm_view().
 					)
 				);
-				$utm_rows      = kt_get_utm_view_rows( $stats, $utm_view );
+				$utm_rows      = kt_get_utm_view_rows( $combined, $utm_view );
 				$utm_row_total = count( $utm_rows );
 				$utm_rows      = array_slice( $utm_rows, 0, 200 );
 				$utm_grouped   = '' !== $utm_view['group'];

@@ -9,12 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Builds the summary statistics report data and its HTML output for the given number of days (e.g. 7, 14, 30, or all time).
  */
-function kt_build_stats_report_bundle( $days_span = 7, $render_direct = false ) {
+function kt_build_stats_report_bundle( $days_span = 7, $render_direct = false, $include_archive = true ) {
 	kt_flush_stats_buffer();
-	$stats = get_option( KT_STATS_OPT, array() );
-	if ( ! is_array( $stats ) ) {
-		$stats = array();
+	$live = get_option( KT_STATS_OPT, array() );
+	if ( ! is_array( $live ) ) {
+		$live = array();
 	}
+	$stats = $include_archive ? kt_get_combined_stats() : $live;
 
 	$days_span  = intval( $days_span );
 	$is_alltime = ( $days_span <= 0 );
@@ -75,7 +76,8 @@ function kt_build_stats_report_bundle( $days_span = 7, $render_direct = false ) 
 			}
 		}
 
-		if ( $p_v > 0 || $p_c > 0 || $all_v > 0 ) {
+		// Live districts are always listed; archive-only districts only when they had activity in the period.
+		if ( $p_v > 0 || $p_c > 0 || ( $all_v > 0 && isset( $live[ $key ] ) ) ) {
 			$rows[] = array(
 				'key'          => $key,
 				'label'        => isset( $item['label'] ) ? $item['label'] : $key,

@@ -164,5 +164,34 @@ $_POST = array( 'kt_restore_archive_id' => $aid );
 ob_start(); kt_render_admin_page(); $html = ob_get_clean();
 t( 'archive tab: restore refused with warning', 5 === stats()['a']['views'] && false !== strpos( $html, 'notice-warning' ) && 2 === count( kt_get_stats_archive() ) );
 
+// ---- 4.7.0: totals include archived statistics ----
+reset_state();
+$today = kt_get_site_date_str( 0 );
+update_option( KT_STATS_OPT, array( 'istanbul' => row( 100, 60, 20, 12, $today ), 'adana' => row( 10, 5, 1, 1, $today ) ) );
+kt_archive_district_stats( 'istanbul', 'manual', true );
+$c = kt_get_combined_stats();
+t( 'archived district still counted', 100 === $c['istanbul']['views'] && 20 === $c['istanbul']['daily'][ $today ]['clicks'] );
+$b = kt_build_stats_report_bundle( 14 );
+t( 'period report keeps archived numbers', 110 === $b['sum_views'] && 21 === $b['sum_clicks'] && 13 === $b['sum_click_visitors'] );
+t( 'all-time report keeps archived numbers', 110 === kt_build_stats_report_bundle( 0 )['sum_views'] );
+t( 'live-only report excludes the archive', 10 === kt_build_stats_report_bundle( 14, false, false )['sum_views'] );
+
+// same district counted again after the reset: both periods add up, none is stored back
+$s = stats(); $s['istanbul'] = row( 7, 4, 2, 1, $today ); $s['istanbul']['label'] = 'Istanbul new'; update_option( KT_STATS_OPT, $s );
+$c = kt_get_combined_stats();
+t( 'live and archive add up', 107 === $c['istanbul']['views'] && 107 === $c['istanbul']['daily'][ $today ]['views'] );
+t( 'utm rows add up', 6 === $c['istanbul']['utm']['ig|social|istanbul']['views'] );
+t( 'live label wins', 'Istanbul new' === $c['istanbul']['label'] );
+t( 'combining does not change stored data', 7 === stats()['istanbul']['views'] && 100 === kt_get_stats_archive()[0]['row']['views'] );
+
+// old activity: an archive-only district with nothing in the period is not listed, but stays in all-time
+reset_state();
+update_option( KT_STATS_OPT, array( 'istanbul' => row( 100, 60, 20, 12, '2020-01-01' ) ) );
+$e = kt_archive_district_stats( 'istanbul', 'manual', true );
+t( 'old archived district not in 7-day rows', array() === kt_build_stats_report_bundle( 7 )['rows'] );
+t( 'old archived district in all-time rows', 1 === count( kt_build_stats_report_bundle( 0 )['rows'] ) );
+kt_delete_archive_entry( $e['id'] );
+t( 'deleted archive entry is no longer counted', array() === kt_get_combined_stats() );
+
 echo "$n assertions, $fail failed\n";
 exit( $fail ? 1 : 0 );

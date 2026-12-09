@@ -73,7 +73,9 @@ function kt_send_weekly_stats_email( $override_email = '' ) {
 
 	// Optional alert block for pages whose visitors rarely click the ticket button.
 	if ( ! empty( $styles['alert_enabled'] ) ) {
-		$low = kt_get_low_conversion_rows( $bundle['rows'], $styles['alert_min_conversion'], $styles['alert_min_visitors'] );
+		// Only live counters: a warning about a finished, archived concert cannot be acted on.
+		$live_bundle = kt_build_stats_report_bundle( 7, false, false );
+		$low         = kt_get_low_conversion_rows( $live_bundle['rows'], $styles['alert_min_conversion'], $styles['alert_min_visitors'] );
 		if ( ! empty( $low ) ) {
 			$subject .= __( ' — Düşük dönüşüm uyarısı', 'konser-takvimi' );
 			$body     = kt_render_low_conversion_alert( $low, $styles['alert_min_conversion'], $styles['alert_min_visitors'] ) . $body;
