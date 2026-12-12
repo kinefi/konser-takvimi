@@ -1,16 +1,19 @@
 <?php
 /**
- * Plugin Name: Konser Takvimi
- * Description: Database-backed concert calendar with double-session support, Google MusicEvent JSON-LD, automatic archiving of past concerts, cache-safe 302 district redirects, Add to Calendar buttons, Gutenberg blocks, UTM tagging and CTR-ranked analytics.
- * Version: 4.8.0
- * Requires PHP: 8.4
- * Author: kinefi
- * Author URI: https://github.com/kinefi
- * Update URI: https://github.com/kinefi/konser-takvimi
- * Text Domain: konser-takvimi
- * Domain Path: /languages
- * License: GPL-3.0-or-later
- * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ * Plugin Name:		  Konser Takvimi
+ * Plugin URI: 		  https://github.com/kinefi/konser-takvimi
+ * Description:		  Database-backed concert calendar with double-session support, Google MusicEvent JSON-LD, automatic archiving of past concerts, cache-safe 302 district redirects, Add to Calendar buttons, Gutenberg blocks, UTM tagging and CTR-ranked analytics.
+ * Version: 		  4.8.0
+ * Requires at least: 7.0
+ * Tested up to:      7.2
+ * Requires PHP:      8.4
+ * Author: 			  kinefi
+ * Author URI: 		  https://github.com/kinefi
+ * Update URI: 		  https://github.com/kinefi/konser-takvimi
+ * License:			  GPL-3.0-or-later
+ * License URI:		  https://www.gnu.org/licenses/gpl-3.0.html
+ * Text Domain: 	  konser-takvimi
+ * Domain Path:		  /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
