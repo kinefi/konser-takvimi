@@ -19,6 +19,9 @@ if ( is_array( $kt_styles ) && ! empty( $kt_styles['delete_on_uninst'] ) ) {
 	delete_option( 'subadap_konserler_stats_archive' );
 }
 
+// The cached GitHub release answer is only a cache, so it is always removed.
+delete_transient( 'kt_update_release' );
+
 // Scheduled hooks are always removed, regardless of the data-deletion setting.
 wp_clear_scheduled_hook( 'kt_weekly_stats_report_event' );
 wp_clear_scheduled_hook( 'kt_flush_stats_buffer_event' );

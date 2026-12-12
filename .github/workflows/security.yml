@@ -35,7 +35,7 @@ jobs:
           "$(composer global config bin-dir --absolute --quiet)/phpcs" --standard=WordPress \
             --sniffs=WordPress.Security.EscapeOutput,WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput,WordPress.Security.SafeRedirect,WordPress.DB.PreparedSQL \
             --extensions=php \
-            --ignore=vendor/*,tests/* .
+            --ignore=vendor/*,tests/*,tools/* .
 
   sast-semgrep:
     name: SAST (PHP & WordPress Rules)

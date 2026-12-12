@@ -102,4 +102,8 @@ respond( array(), 500 );
 t( 'check now: error shown', false !== strpos( kt_handle_tools_actions(), 'notice-error' ) );
 $_POST = array();
 
+// ---- uninstall ----
+$un = file_get_contents( dirname( __DIR__ ) . '/uninstall.php' );
+t( 'uninstall removes the update cache unconditionally', 1 === preg_match( "#^delete_transient\\( 'kt_update_release' \\);#m", $un ) && 'kt_update_release' === KT_UPDATE_CACHE );
+
 echo "\n$n assertions, $fail failed\n"; exit( $fail ? 1 : 0 );

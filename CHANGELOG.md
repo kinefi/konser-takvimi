@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.8.1] - 2026-12-12
+### Fixed
+- Uninstalling the plugin now also removes the cached GitHub release answer used by the update check.
+
+### Changed
+- The security workflow no longer scans `tools/` (developer scripts that never run on a site), as in Track Manager.
+
 ## [4.8.0] - 2026-12-12
 ### Added
 - **Update notifications:** once a day the plugin checks the latest GitHub release of `kinefi/konser-takvimi`. When it is newer than the installed version, WordPress shows the normal "update available" notice on the Plugins screen, with the release notes under **View details**. Nothing is installed automatically; an administrator clicks **Update now**. "Check again" on the Updates screen refreshes the answer immediately.
