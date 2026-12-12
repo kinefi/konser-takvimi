@@ -17,8 +17,11 @@ function release( $tag, $extra = array() ) {
 }
 function respond( $data, $code = 200 ) { $GLOBALS['__tr'] = array(); $GLOBALS['__calls'] = array(); $GLOBALS['__resp'] = array( 'code' => $code, 'body' => json_encode( $data ) ); }
 
-t( 'header has Update URI', false !== strpos( file_get_contents( dirname( __DIR__ ) . '/konser-takvimi.php' ), 'Update URI: https://github.com/kinefi/konser-takvimi' ) );
-t( 'header version equals constant', false !== strpos( file_get_contents( dirname( __DIR__ ) . '/konser-takvimi.php' ), 'Version: ' . KT_PLUGIN_VER ) );
+$header = file_get_contents( dirname( __DIR__ ) . '/konser-takvimi.php' );
+// The header may be column-aligned with spaces or tabs, so match like WordPress does.
+t( 'header has Update URI', 1 === preg_match( '#^[ \t/*\#@]*Update URI:\s*https://github\.com/kinefi/konser-takvimi\s*$#m', $header ) );
+t( 'header version equals constant', 1 === preg_match( '#^[ \t/*\#@]*Version:\s*' . preg_quote( KT_PLUGIN_VER, '#' ) . '\s*$#m', $header ) );
+
 
 // newer release is offered
 respond( release( 'v9.0.0' ) );
