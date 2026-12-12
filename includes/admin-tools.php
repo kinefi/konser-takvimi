@@ -203,6 +203,26 @@ function kt_handle_tools_actions() {
 		return '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( /* translators: 1: months, 2: number of removed records */ __( '%1$d aydan eski %2$d arşiv kaydı silindi.', 'konser-takvimi' ), $months, $gone ) ) . '</p></div>';
 	}
 
+	if ( isset( $_POST['kt_check_update_now'] ) && check_admin_referer( 'kt_tools_nonce_action', 'kt_tools_nonce' ) ) {
+		$check = kt_check_for_update_now();
+		if ( 'available' === $check['status'] ) {
+			return '<div class="notice notice-warning is-dismissible"><p>' . wp_kses(
+				sprintf(
+					/* translators: 1: new version, 2: opening link tag, 3: closing link tag */
+					__( 'Yeni sürüm var: %1$s. %2$sEklentiler sayfasından güncelleyebilirsiniz%3$s.', 'konser-takvimi' ),
+					'<strong>' . esc_html( $check['version'] ) . '</strong>',
+					'<a href="' . esc_url( admin_url( 'plugins.php' ) ) . '">',
+					'</a>'
+				),
+				array( 'strong' => array(), 'a' => array( 'href' => array() ) )
+			) . '</p></div>';
+		}
+		if ( 'current' === $check['status'] ) {
+			return '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( /* translators: %s: version number */ __( 'Eklenti güncel (sürüm %s).', 'konser-takvimi' ), KT_PLUGIN_VER ) ) . '</p></div>';
+		}
+		return '<div class="notice notice-error is-dismissible"><p>' . esc_html__( 'Güncelleme denetlenemedi: GitHub\'a ulaşılamadı veya yayınlanmış uygun bir sürüm bulunamadı. Biraz sonra tekrar deneyin.', 'konser-takvimi' ) . '</p></div>';
+	}
+
 	if ( isset( $_POST['kt_flush_buffer_now'] ) && check_admin_referer( 'kt_tools_nonce_action', 'kt_tools_nonce' ) ) {
 		kt_flush_stats_buffer();
 		return '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Bekleyen istatistik olayları işlendi.', 'konser-takvimi' ) . '</p></div>';
@@ -226,9 +246,30 @@ function kt_render_tools_tab( $concert_events ) {
 	$campaign = isset( $_GET['kt_link_campaign'] ) ? kt_sanitize_utm_value( sanitize_text_field( wp_unslash( $_GET['kt_link_campaign'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$tz       = kt_get_site_timezone();
 	$now_str  = kt_get_site_datetime_str();
+	$update   = kt_get_cached_update();
 	?>
 	<div style="max-width: 1060px;">
-		<h2><?php echo esc_html__( 'Takip Tanılama', 'konser-takvimi' ); ?></h2>
+		<h2><?php echo esc_html__( 'Güncellemeler', 'konser-takvimi' ); ?></h2>
+		<table class="widefat striped" style="max-width: 700px;">
+			<tbody>
+				<tr><td><?php echo esc_html__( 'Kurulu sürüm', 'konser-takvimi' ); ?></td><td><?php echo esc_html( KT_PLUGIN_VER ); ?></td></tr>
+				<tr><td><?php echo esc_html__( 'Durum', 'konser-takvimi' ); ?></td><td>
+					<?php if ( $update ) : ?>
+						<strong style="color: #b45309;"><?php echo esc_html( sprintf( /* translators: %s: version number */ __( 'Yeni sürüm var: %s', 'konser-takvimi' ), $update['version'] ) ); ?></strong>
+						— <a href="<?php echo esc_url( admin_url( 'plugins.php' ) ); ?>"><?php echo esc_html__( 'Eklentiler sayfasında güncelle', 'konser-takvimi' ); ?></a>
+					<?php else : ?>
+						<?php echo esc_html__( 'Bilinen yeni sürüm yok (denetim günde bir kez yapılır).', 'konser-takvimi' ); ?>
+					<?php endif; ?>
+				</td></tr>
+			</tbody>
+		</table>
+		<form method="post" action="" style="margin-top: 8px;">
+			<?php wp_nonce_field( 'kt_tools_nonce_action', 'kt_tools_nonce' ); ?>
+			<input type="submit" name="kt_check_update_now" class="button" value="<?php echo esc_attr__( 'Güncellemeyi şimdi denetle', 'konser-takvimi' ); ?>">
+			<span class="description"><?php echo esc_html__( 'GitHub\'daki son sürüme bakar; güncelleme kendiliğinden kurulmaz.', 'konser-takvimi' ); ?></span>
+		</form>
+
+		<h2 style="margin-top: 30px;"><?php echo esc_html__( 'Takip Tanılama', 'konser-takvimi' ); ?></h2>
 		<table class="widefat striped" style="max-width: 700px;">
 			<tbody>
 				<tr><td><?php echo esc_html__( 'Saat dilimi / şu an', 'konser-takvimi' ); ?></td><td><?php echo esc_html( $tz->getName() . ' — ' . $now_str ); ?></td></tr>

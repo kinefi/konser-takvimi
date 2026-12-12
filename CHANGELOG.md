@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.8.0] - 2026-12-12
+### Added
+- **Update notifications:** once a day the plugin checks the latest GitHub release of `kinefi/konser-takvimi`. When it is newer than the installed version, WordPress shows the normal "update available" notice on the Plugins screen, with the release notes under **View details**. Nothing is installed automatically; an administrator clicks **Update now**. "Check again" on the Updates screen refreshes the answer immediately.
+- **Check now:** the **Tools & Diagnostics** tab has a **Güncellemeyi şimdi denetle / Check for updates now** button with the installed version and status. It asks GitHub immediately, reports the result, and refreshes the Plugins screen. When an update is known, a notice also appears on the plugin's own admin tabs (without contacting GitHub on every page load).
+- The plugin header now carries `Update URI`, so WordPress never offers an unrelated wordpress.org plugin of the same name as an update.
+
+### Changed
+- Plugin author is now kinefi (https://github.com/kinefi).
+
 ## [4.7.0] - 2026-12-09
 ### Changed
 - **Totals now include archived statistics:** archiving a district no longer removes its numbers from the summary cards, the 14-day chart, the UTM table and its Excel export, or the HTML/CSV reports and weekly e-mail. Statistics archived before this update are counted again automatically.

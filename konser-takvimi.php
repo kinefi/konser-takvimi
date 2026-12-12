@@ -2,9 +2,11 @@
 /**
  * Plugin Name: Konser Takvimi
  * Description: Database-backed concert calendar with double-session support, Google MusicEvent JSON-LD, automatic archiving of past concerts, cache-safe 302 district redirects, Add to Calendar buttons, Gutenberg blocks, UTM tagging and CTR-ranked analytics.
- * Version: 4.7.0
+ * Version: 4.8.0
  * Requires PHP: 8.4
- * Author: Şubadap Çocuk
+ * Author: kinefi
+ * Author URI: https://github.com/kinefi
+ * Update URI: https://github.com/kinefi/konser-takvimi
  * Text Domain: konser-takvimi
  * Domain Path: /languages
  * License: GPL-3.0-or-later
@@ -25,7 +27,7 @@ if ( ! defined( 'KT_PLUGIN_URL' ) ) {
 	define( 'KT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 }
 if ( ! defined( 'KT_PLUGIN_VER' ) ) {
-	define( 'KT_PLUGIN_VER', '4.7.0' );
+	define( 'KT_PLUGIN_VER', '4.8.0' );
 }
 if ( ! defined( 'KT_EVENTS_OPT' ) ) {
 	define( 'KT_EVENTS_OPT', 'subadap_konserler_list' );
@@ -91,6 +93,7 @@ require_once KT_PLUGIN_DIR . 'includes/redirect.php';
 require_once KT_PLUGIN_DIR . 'includes/calendar.php';
 require_once KT_PLUGIN_DIR . 'includes/shortcodes.php';
 require_once KT_PLUGIN_DIR . 'includes/blocks.php';
+require_once KT_PLUGIN_DIR . 'includes/updater.php';
 
 if ( is_admin() ) {
 	require_once KT_PLUGIN_DIR . 'includes/admin-tools.php';

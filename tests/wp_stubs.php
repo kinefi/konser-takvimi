@@ -91,3 +91,13 @@ if ( ! function_exists( 'wp_kses' ) ) {
 }
 if ( ! function_exists( 'plugin_basename' ) ) { function plugin_basename( $f ) { return basename( dirname( $f ) ) . '/' . basename( $f ); } }
 if ( ! function_exists( 'load_plugin_textdomain' ) ) { function load_plugin_textdomain() { return true; } }
+
+// Transients (value and lifetime kept in $GLOBALS['__tr']).
+defined( 'DAY_IN_SECONDS' ) || define( 'DAY_IN_SECONDS', 86400 );
+defined( 'HOUR_IN_SECONDS' ) || define( 'HOUR_IN_SECONDS', 3600 );
+if ( ! function_exists( 'get_transient' ) ) {
+	function get_transient( $k ) { return isset( $GLOBALS['__tr'][ $k ] ) ? $GLOBALS['__tr'][ $k ][0] : false; }
+	function set_transient( $k, $v, $ttl ) { $GLOBALS['__tr'][ $k ] = array( $v, $ttl ); return true; }
+	function delete_transient( $k ) { unset( $GLOBALS['__tr'][ $k ] ); return true; }
+}
+if ( ! function_exists( 'delete_site_transient' ) ) { function delete_site_transient( $k ) { $GLOBALS['__site_tr_deleted'][] = $k; return true; } }

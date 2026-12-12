@@ -89,10 +89,15 @@ Statistics belong to a district (the page slug), not to a single concert. To sta
 - **Totals include the archive:** the summary cards, 14-day chart, UTM table, exports, reports and weekly e-mail add live and archived numbers together. Only the district table and the low-conversion alert use the counters since the last archive.
 - **Restore** puts a record back as the district's live counters (only while the district has no live row). **Delete** removes it permanently. At most 400 records are kept; the oldest are dropped beyond that.
 
+## Updates
+
+Once a day the plugin asks GitHub for the latest release of `kinefi/konser-takvimi`. If it is newer than the installed version, WordPress shows the usual update notice on the **Plugins** screen and you update with one click; nothing is installed automatically. Only the release's `konser-takvimi-X.Y.Z.zip` asset from this repository is accepted. The request sends the plugin version and the site address in the User-Agent header and nothing else. **Tools & Diagnostics → Check for updates now** checks immediately; a notice is also shown on the plugin's own screens while an update is waiting. To publish an update: raise the version, add a CHANGELOG entry, then `git tag vX.Y.Z && git push origin vX.Y.Z` (the release workflow builds the zip).
+
 ## Privacy
 
 - Statistics use no cookies. The browser's `localStorage` only stores a per-day "already counted" marker per district (visits and ticket clicks).
 - The Quicksand font is loaded from Google Fonts by default. Turn it off in **Settings → Gizlilik & Yazı Tipi** to avoid any connection to Google; cards then use the system font.
+- The daily update check contacts `api.github.com` (see [Updates](#updates)).
 - Decide separately whether your consent policy (GDPR/KVKK) covers `localStorage` markers and UTM statistics.
 
 ## Database size
@@ -199,4 +204,4 @@ All texts are translatable (text domain `konser-takvimi`, source language Turkis
 To add a language: copy `languages/konser-takvimi.pot` to `languages/konser-takvimi-<locale>.po` (e.g. `de_DE`), translate it (Poedit works), then compile it: `python3 tools/build-catalog.py --mo-only languages/konser-takvimi-de_DE.po` (or use any gettext tool). After adding or changing strings run `php tools/extract-strings.php` to refresh the template.
 
 ## Code layout
-`konser-takvimi.php` only bootstraps the plugin. Features live in `includes/`: `events-time.php` (timezone and event times), `settings.php`, `utm.php`, `stats-recording.php` (buffered, locked writes and the tracking endpoint), `reports.php`, `cron.php`, `assets.php`, `schema.php`, `redirect.php`, `calendar.php`, `shortcodes.php`, `blocks.php`, `i18n.php`; the admin UI is `admin-page.php`, `admin-tools.php` and the tab files in `includes/admin/`.
+`konser-takvimi.php` only bootstraps the plugin. Features live in `includes/`: `events-time.php` (timezone and event times), `settings.php`, `utm.php`, `stats-recording.php` (buffered, locked writes and the tracking endpoint), `reports.php`, `cron.php`, `assets.php`, `schema.php`, `redirect.php`, `calendar.php`, `shortcodes.php`, `blocks.php`, `i18n.php`, `updater.php` (GitHub update notices); the admin UI is `admin-page.php`, `admin-tools.php` and the tab files in `includes/admin/`.

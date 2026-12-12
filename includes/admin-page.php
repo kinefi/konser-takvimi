@@ -354,6 +354,12 @@ function kt_render_admin_page() {
 			<?php echo wp_kses( __( 'Gutenberg editöründe <strong>Konser Takvimi</strong>, <strong>Konser İlçe Yönlendirici &amp; Takvime Ekle</strong> ve <strong>Konser Bilet Butonu</strong> bloklarını kullanabilirsiniz. <em>(Eski <code>[konser_takvimi]</code>, <code>[konser_ilce_yonlendir]</code> ve <code>[konser_bilet_butonu]</code> kısa kodları geriye dönük uyumluluk için çalışmaya devam eder.)</em>', 'konser-takvimi' ), kt_i18n_allowed_html() ); ?>
 		</p>
 		<?php echo wp_kses_post( $message ); ?>
+		<?php $kt_update = kt_get_cached_update(); ?>
+		<?php if ( $kt_update && 'tools' !== $active_tab ) : ?>
+			<div class="notice notice-info"><p>
+				<strong>Konser Takvimi:</strong> <?php echo esc_html( sprintf( /* translators: %s: version number */ __( 'Yeni sürüm var: %s', 'konser-takvimi' ), $kt_update['version'] ) ); ?> — <a href="<?php echo esc_url( admin_url( 'plugins.php' ) ); ?>"><?php echo esc_html__( 'Eklentiler sayfasında güncelle', 'konser-takvimi' ); ?></a>
+			</p></div>
+		<?php endif; ?>
 		<?php if ( 'tools' !== $active_tab && get_option( KT_STATS_OVERFLOW_OPT, '' ) ) : ?>
 			<div class="notice notice-warning"><p>
 				<strong>Konser Takvimi:</strong> <?php echo esc_html( sprintf( /* translators: %d: maximum number of districts */ __( 'İstatistik tablosu %d ilçe sınırına ulaştı ve yeni ilçeler kaydedilemiyor.', 'konser-takvimi' ), KT_STATS_MAX_DISTRICTS ) ); ?> <a href="<?php echo esc_url( admin_url( 'admin.php?page=konser-takvimi&tab=tools' ) ); ?>"><?php echo esc_html__( 'Ayrıntılar', 'konser-takvimi' ); ?></a>

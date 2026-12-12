@@ -165,11 +165,11 @@ msgstr "Apple / Outlook Calendar (.ics)"
 msgid "Aralık"
 msgstr "December"
 
-#: includes/admin-page.php:377
+#: includes/admin-page.php:383
 msgid "Araçlar & Tanılama"
 msgstr "Tools & Diagnostics"
 
-#: includes/admin-tools.php:305
+#: includes/admin-tools.php:346
 msgid "Arşiv Temizliği"
 msgstr "Archive cleanup"
 
@@ -222,7 +222,7 @@ msgstr "Detail"
 msgid "Ayrıntı ile ilçe, kaynak, ortam ve kampanya özetlerini ayrı sayfalarda verir; seçili ilçe/kaynak filtresi uygulanır."
 msgstr "Contains the detail plus district, source, medium and campaign summaries on separate sheets; the selected district/source filter applies."
 
-#: includes/admin-page.php:359
+#: includes/admin-page.php:365
 msgid "Ayrıntılar"
 msgstr "Details"
 
@@ -238,7 +238,7 @@ msgstr "August"
 msgid "BUGÜN"
 msgstr "TODAY"
 
-#: includes/admin-tools.php:297
+#: includes/admin-tools.php:338
 msgid "Bağlantı"
 msgstr "Link"
 
@@ -246,7 +246,7 @@ msgstr "Link"
 msgid "Bağlantıda zaten bir <code>utm_*</code> parametresi varsa değiştirilmez. Bilet bağlantıları şu biçimi alır: <code>?utm_source=<em>kaynak</em>&amp;utm_medium=<em>ortam</em>&amp;utm_campaign=<em>kampanya</em>&amp;utm_content=ticket-button</code>. Takvim bağlantıları için kaynak <code>google-calendar</code> veya <code>ics-file</code>, ortam <code>calendar</code> olur."
 msgstr "A link that already has a <code>utm_*</code> parameter is left unchanged. Ticket links take this form: <code>?utm_source=<em>source</em>&amp;utm_medium=<em>medium</em>&amp;utm_campaign=<em>campaign</em>&amp;utm_content=ticket-button</code>. For calendar links the source is <code>google-calendar</code> or <code>ics-file</code> and the medium is <code>calendar</code>."
 
-#: includes/admin-tools.php:291
+#: includes/admin-tools.php:332
 msgid "Bağlantıları oluştur"
 msgstr "Generate links"
 
@@ -254,11 +254,11 @@ msgstr "Generate links"
 msgid "Bağlantıyı yeni sekmede aç (_blank)"
 msgstr "Open link in a new tab (_blank)"
 
-#: includes/admin-tools.php:208
+#: includes/admin-tools.php:228
 msgid "Bekleyen istatistik olayları işlendi."
 msgstr "Pending statistics events were processed."
 
-#: includes/admin-tools.php:244
+#: includes/admin-tools.php:285
 msgid "Bekleyen olayları şimdi işle"
 msgstr "Process pending events now"
 
@@ -298,6 +298,10 @@ msgstr "Ticket clickers / unique visitors"
 msgid "Bilet düğmesine ve otomatik takip edilen bilet alan adlarına giden bağlantılara UTM parametreleri ekle."
 msgstr "Add UTM parameters to the ticket button and to links pointing to the automatically tracked ticket domains."
 
+#: includes/admin-tools.php:261
+msgid "Bilinen yeni sürüm yok (denetim günde bir kez yapılır)."
+msgstr "No newer version known (the check runs once a day)."
+
 #: includes/admin/view-styles.php:348
 msgid "Bir ilçenin tüm konserleri bittikten bir gün sonra istatistiklerini otomatik arşivle ve sayaçları sıfırla."
 msgstr "Automatically archive a district's statistics and reset its counters one day after all of its concerts have ended."
@@ -306,7 +310,7 @@ msgstr "Automatically archive a district's statistics and reset its counters one
 msgid "Boyut, Köşe Yuvarlaklığı ve Izgara Ayarları"
 msgstr "Size, corner radius and grid settings"
 
-#: includes/admin-tools.php:238
+#: includes/admin-tools.php:279
 msgid "Boş"
 msgstr "Free"
 
@@ -370,7 +374,7 @@ msgstr "Today (unique)"
 msgid "Bugünkü Tekil Ziyaretçi"
 msgstr "Unique visitors today"
 
-#: includes/admin-tools.php:262
+#: includes/admin-tools.php:303
 msgid "Bulgular"
 msgstr "Findings"
 
@@ -422,7 +426,7 @@ msgstr "Save changes"
 msgid "Doğrudan (etiketsiz)"
 msgstr "Direct (untagged)"
 
-#: includes/admin-page.php:256 includes/admin/view-concerts.php:107
+#: includes/admin-page.php:256 includes/admin-tools.php:256 includes/admin/view-concerts.php:107
 msgid "Durum"
 msgstr "Status"
 
@@ -470,7 +474,7 @@ msgstr "Warn for pages with a conversion rate below %1$s %% and at least %2$s un
 msgid "Dönüşüm: Tıklayan Kişi / Tekil Ziyaretçi (%)"
 msgstr "Conversion: unique clickers / unique visitors (%)"
 
-#: includes/admin-page.php:374
+#: includes/admin-page.php:380
 msgid "Düğme Biçimleri, Renkler & Ayarlar"
 msgstr "Button styles, colours & settings"
 
@@ -510,6 +514,15 @@ msgstr "October"
 msgid "Eklenti WordPress panelinden silindiğinde veritabanındaki tüm konser kayıtlarını, istatistikleri ve görünüm ayarlarını da sil."
 msgstr "When the plugin is deleted from the WordPress dashboard, also delete all concert records, statistics and appearance settings from the database."
 
+#: includes/admin-tools.php:221
+#, php-format
+msgid "Eklenti güncel (sürüm %s)."
+msgstr "The plugin is up to date (version %s)."
+
+#: includes/admin-page.php:360 includes/admin-tools.php:259
+msgid "Eklentiler sayfasında güncelle"
+msgstr "Update on the Plugins page"
+
 #: includes/admin/view-archive.php:14
 msgid "Elle"
 msgstr "Manually"
@@ -519,7 +532,7 @@ msgstr "Manually"
 msgid "En fazla %d kayıt saklanır; sınır aşılırsa en eski kayıtlar silinir."
 msgstr "At most %d records are kept; when the limit is exceeded the oldest ones are removed."
 
-#: includes/admin-tools.php:257
+#: includes/admin-tools.php:298
 msgid "Eski Kısa Kod / Öznitelik Kullanan Sayfalar"
 msgstr "Pages using legacy shortcodes / attributes"
 
@@ -579,6 +592,10 @@ msgstr "Restore"
 msgid "Giden Bağlantılar"
 msgstr "Outgoing links"
 
+#: includes/admin-tools.php:269
+msgid "GitHub'daki son sürüme bakar; güncelleme kendiliğinden kurulmaz."
+msgstr "Looks at the latest version on GitHub; nothing is installed automatically."
+
 #: includes/admin/view-styles.php:281
 msgid "Gizlilik, Yazı Tipi, Saat Dilimi & Veri"
 msgstr "Privacy, font, timezone & data"
@@ -618,6 +635,18 @@ msgstr "Visual report (HTML / Print & PDF)"
 #: includes/admin/view-archive.php:34 includes/admin/view-stats.php:279 includes/admin/view-stats.php:464
 msgid "Gösterim"
 msgstr "Views"
+
+#: includes/admin-tools.php:223
+msgid "Güncelleme denetlenemedi: GitHub'a ulaşılamadı veya yayınlanmış uygun bir sürüm bulunamadı. Biraz sonra tekrar deneyin."
+msgstr "Could not check for updates: GitHub could not be reached or no suitable release was found. Please try again in a moment."
+
+#: includes/admin-tools.php:252
+msgid "Güncellemeler"
+msgstr "Updates"
+
+#: includes/admin-tools.php:268
+msgid "Güncellemeyi şimdi denetle"
+msgstr "Check for updates now"
 
 #: includes/admin/view-stats.php:195
 msgid "Günlük Ziyaretçi"
@@ -671,7 +700,7 @@ msgstr "There are no archived concerts yet."
 msgid "Henüz kaydedilmiş ziyaret veya bilet tıklama verisi bulunmuyor."
 msgstr "There is no recorded visit or ticket click data yet."
 
-#: includes/admin-tools.php:237
+#: includes/admin-tools.php:278
 msgid "Henüz kayıt yok"
 msgstr "No records yet"
 
@@ -716,7 +745,7 @@ msgstr "Campaign summary"
 msgid "Kampanyaya göre toplam"
 msgstr "Total by campaign"
 
-#: includes/admin-tools.php:297
+#: includes/admin-tools.php:338
 msgid "Kanal"
 msgstr "Channel"
 
@@ -752,7 +781,7 @@ msgstr "Source summary"
 msgid "Kaynağa göre toplam"
 msgstr "Total by source"
 
-#: includes/admin-tools.php:235
+#: includes/admin-tools.php:276
 msgid "Kayıtlı ilçe sayısı"
 msgstr "Stored districts"
 
@@ -760,7 +789,7 @@ msgstr "Stored districts"
 msgid "Konser Bilet Butonu"
 msgstr "Concert Ticket Button"
 
-#: includes/admin-page.php:365
+#: includes/admin-page.php:371
 msgid "Konser Listesi & Arşiv"
 msgstr "Concert list & archive"
 
@@ -795,6 +824,10 @@ msgstr "Concert times, \"today/tomorrow\" labels, daily statistics and Add to Ca
 #: includes/i18n.php:106
 msgid "Konser İlçe Yönlendirici & Takvime Ekle"
 msgstr "Concert District Redirector & Add to Calendar"
+
+#: includes/admin-tools.php:255
+msgid "Kurulu sürüm"
+msgstr "Installed version"
 
 #: includes/admin/view-styles.php:41
 msgid "Köşe Yuvarlaklığı (Border Radius)"
@@ -933,7 +966,7 @@ msgstr "Download report"
 msgid "Saat dilimi"
 msgstr "Timezone"
 
-#: includes/admin-tools.php:234
+#: includes/admin-tools.php:275
 msgid "Saat dilimi / şu an"
 msgstr "Timezone / now"
 
@@ -953,7 +986,7 @@ msgstr "Tuesday"
 msgid "Sanatçı / Grup Adı (Performer)"
 msgstr "Artist / band name (performer)"
 
-#: includes/admin-tools.php:262 includes/admin/view-concerts.php:14
+#: includes/admin-tools.php:303 includes/admin/view-concerts.php:14
 msgid "Sayfa"
 msgstr "Page"
 
@@ -970,7 +1003,7 @@ msgstr "Page title"
 msgid "Sayfa Gösterimi"
 msgstr "Page views"
 
-#: includes/admin-tools.php:275
+#: includes/admin-tools.php:316
 msgid "Sayfa adresine kanal bazlı UTM ekler. Kampanya adı varsayılan olarak ilçe/slug olur. Bağlantıyı ilgili kanalda paylaşın; ziyaretler İstatistikler sekmesindeki \"Trafik Kaynakları\" tablosunda ayrışır."
 msgstr "Adds channel-specific UTM parameters to a page address. The campaign name defaults to the district/slug. Share each link on its channel; visits are separated in the \"Traffic sources\" table of the Statistics tab."
 
@@ -986,11 +1019,11 @@ msgstr "Show visits arriving with <code>utm_source</code>, <code>utm_medium</cod
 msgid "Seans (isteğe bağlı: hangi seansın butonu?)"
 msgstr "Session (optional: which session's button?)"
 
-#: includes/admin-tools.php:315
+#: includes/admin-tools.php:356
 msgid "Seçilen süreden eski arşivlenmiş konser kayıtları kalıcı olarak silinecek. Emin misiniz?"
 msgstr "Archived concert records older than the selected period will be permanently deleted. Are you sure?"
 
-#: includes/admin-tools.php:315 includes/admin/view-archive.php:73 includes/admin/view-concerts.php:57
+#: includes/admin-tools.php:356 includes/admin/view-archive.php:73 includes/admin/view-concerts.php:57
 msgid "Sil"
 msgstr "Delete"
 
@@ -1022,7 +1055,7 @@ msgstr "Last 7 days (weekly)"
 msgid "Son 7 günün ilçe ziyaretçi, bilet tıklaması ve kalma süresi özetini her hafta e-posta ile gönder."
 msgstr "Send a weekly e-mail summary of district visitors, ticket clicks and time on page for the last 7 days."
 
-#: includes/admin-tools.php:237
+#: includes/admin-tools.php:278
 msgid "Son istatistik yazımı"
 msgstr "Last statistics write"
 
@@ -1030,7 +1063,7 @@ msgstr "Last statistics write"
 msgid "Sonraki »"
 msgstr "Next »"
 
-#: includes/admin-tools.php:274
+#: includes/admin-tools.php:315
 msgid "Sosyal Medya & Kampanya Bağlantı Oluşturucu"
 msgstr "Social media & campaign link builder"
 
@@ -1038,7 +1071,7 @@ msgstr "Social media & campaign link builder"
 msgid "Sıralama Ölçütü:"
 msgstr "Sort by:"
 
-#: includes/admin-tools.php:231
+#: includes/admin-tools.php:272
 msgid "Takip Tanılama"
 msgstr "Tracking diagnostics"
 
@@ -1054,7 +1087,7 @@ msgstr "Add UTM parameters to the page link in the Add to Calendar (Google Calen
 msgid "Takvime Ekle düğmesini göster (Google & .ics)"
 msgstr "Show the Add to Calendar button (Google & .ics)"
 
-#: includes/admin-tools.php:259
+#: includes/admin-tools.php:300
 msgid "Taranan yazı ve sayfalarda kullanımdan kalkmış kısa kod veya eski öznitelik bulunmadı."
 msgstr "No deprecated shortcode or legacy attribute was found in the scanned posts and pages."
 
@@ -1175,15 +1208,15 @@ msgstr "UTM parameters"
 msgid "UTM Trafik Kaynakları (tüm zamanlar)"
 msgstr "UTM traffic sources (all time)"
 
-#: includes/admin-tools.php:213
+#: includes/admin-tools.php:233
 msgid "Uyarı temizlendi."
 msgstr "The warning was cleared."
 
-#: includes/admin-tools.php:249
+#: includes/admin-tools.php:290
 msgid "Uyarı:"
 msgstr "Warning:"
 
-#: includes/admin-tools.php:253
+#: includes/admin-tools.php:294
 msgid "Uyarıyı kapat"
 msgstr "Dismiss warning"
 
@@ -1235,7 +1268,7 @@ msgstr "There are no concerts scheduled in the near future."
 msgid "Yalnızca adreste <code>utm_source</code>, <code>utm_medium</code> veya <code>utm_campaign</code> bulunan ziyaretler listelenir (tüm zamanlar). Bilet tıklaması, aynı sayfa görüntülemesi sırasında yapılan tıklamadır."
 msgstr "Only visits whose address contains <code>utm_source</code>, <code>utm_medium</code> or <code>utm_campaign</code> are listed (all time). A ticket click is a click made during the same page view."
 
-#: includes/admin-tools.php:316
+#: includes/admin-tools.php:357
 msgid "Yalnızca son seansı bitmiş ve seçilen süreden eski kayıtlar silinir. İstatistikler etkilenmez."
 msgstr "Only records whose last session has ended and that are older than the selected period are deleted. Statistics are not affected."
 
@@ -1243,7 +1276,7 @@ msgstr "Only records whose last session has ended and that are older than the se
 msgid "Yazdır / PDF Olarak Kaydet"
 msgstr "Print / save as PDF"
 
-#: includes/admin-tools.php:238
+#: includes/admin-tools.php:279
 msgid "Yazma kilidi"
 msgstr "Write lock"
 
@@ -1267,6 +1300,16 @@ msgstr "Font"
 msgid "Yedekle / Dışa Aktar (Export):"
 msgstr "Back up / export:"
 
+#: includes/admin-tools.php:212
+#, php-format
+msgid "Yeni sürüm var: %1$s. %2$sEklentiler sayfasından güncelleyebilirsiniz%3$s."
+msgstr "A new version is available: %1$s. %2$sYou can update it on the Plugins page%3$s."
+
+#: includes/admin-page.php:360 includes/admin-tools.php:258
+#, php-format
+msgid "Yeni sürüm var: %s"
+msgstr "A new version is available: %s"
+
 #: includes/admin-page.php:52 includes/admin-page.php:208 includes/admin-utm-export.php:139
 msgid "Yetkisiz erişim."
 msgstr "Unauthorized access."
@@ -1279,7 +1322,7 @@ msgstr "YouTube ads"
 msgid "Yoğun trafikte veritabanı yazma sayısını azaltır. İstatistikler bu süre kadar gecikmeli görünebilir; İstatistikler sekmesini açtığınızda bekleyenler hemen işlenir."
 msgstr "Reduces the number of database writes under heavy traffic. Statistics may appear delayed by this amount of time; pending events are processed immediately when you open the Statistics tab."
 
-#: includes/admin-tools.php:241
+#: includes/admin-tools.php:282
 msgid "Yönetici (sayfa düzenleme yetkili) ziyaretleri sayılmaz. Bunu test etmek için siteyi çıkış yapmış bir tarayıcıda veya gizli sekmede açın."
 msgstr "Visits by administrators (users who can edit pages) are not counted. To test, open the site in a logged-out browser or a private window."
 
@@ -1310,7 +1353,7 @@ msgstr "legacy attribute \"%1$s\" → \"%2$s\""
 msgid "ilce-konseri veya ara..."
 msgstr "district-concert or search..."
 
-#: includes/admin-tools.php:290
+#: includes/admin-tools.php:331
 msgid "kampanya (boşsa slug)"
 msgstr "campaign (slug if empty)"
 
@@ -1432,7 +1475,7 @@ msgstr "Download"
 msgid "İstanbul"
 msgstr "Istanbul"
 
-#: includes/admin-page.php:371
+#: includes/admin-page.php:377
 msgid "İstatistik Arşivi"
 msgstr "Statistics Archive"
 
@@ -1444,17 +1487,17 @@ msgstr "Statistics archive"
 msgid "İstatistik arşivlenemedi (kayıt bulunamadı veya veritabanı meşgul). Lütfen tekrar deneyin."
 msgstr "The statistics could not be archived (record not found or database busy). Please try again."
 
-#: includes/admin-tools.php:249
+#: includes/admin-tools.php:290
 #, php-format
 msgid "İstatistik tablosu %1$s ilçe sınırına ulaştı; %2$s tarihinde yeni bir ilçe kaydedilemedi. Gereksiz kayıtları İstatistikler sekmesinden silin."
 msgstr "The statistics table reached the limit of %1$s districts; a new district could not be recorded on %2$s. Delete unneeded records in the Statistics tab."
 
-#: includes/admin-page.php:359
+#: includes/admin-page.php:365
 #, php-format
 msgid "İstatistik tablosu %d ilçe sınırına ulaştı ve yeni ilçeler kaydedilemiyor."
 msgstr "The statistics table reached the limit of %d districts and new districts cannot be recorded."
 
-#: includes/admin-page.php:368
+#: includes/admin-page.php:374
 msgid "İstatistikler & Grafik"
 msgstr "Statistics & Charts"
 
@@ -1466,7 +1509,7 @@ msgstr "Izmir"
 msgid "İşlem"
 msgstr "Action"
 
-#: includes/admin-tools.php:236
+#: includes/admin-tools.php:277
 msgid "İşlenmeyi bekleyen olay"
 msgstr "Events waiting to be processed"
 
@@ -1490,7 +1533,7 @@ msgstr "City:"
 msgid "Şimdi Örnek Rapor E-Postası Gönder"
 msgstr "Send a sample report e-mail now"
 
-#: includes/admin-tools.php:238
+#: includes/admin-tools.php:279
 msgid "Şu an aktif (normalde birkaç ms sürer)"
 msgstr "Currently active (normally lasts a few ms)"
 
@@ -1498,7 +1541,7 @@ msgstr "Currently active (normally lasts a few ms)"
 msgid "Şu anda yaklaşan aktif konser kaydı bulunmuyor."
 msgstr "There is currently no upcoming active concert record."
 
-#: includes/admin-tools.php:308
+#: includes/admin-tools.php:349
 msgid "Şu kadar aydan eski arşiv kayıtlarını sil:"
 msgstr "Delete archived records older than this many months:"
 

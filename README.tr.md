@@ -78,10 +78,15 @@ Biletinial gibi bilet platformları kendi bağlantılarını zaten etiketler; gi
 - **Toplamlar arşivi içerir:** özet kutuları, 14 günlük grafik, UTM tablosu, dışa aktarımlar, raporlar ve haftalık e-posta canlı ve arşivlenen sayıları birlikte toplar. Yalnızca ilçe tablosu ve düşük dönüşüm uyarısı son arşivlemeden sonraki sayaçları kullanır.
 - **Geri yükle**, kaydı ilçenin canlı sayaçları olarak geri koyar (yalnızca ilçenin canlı kaydı yokken). **Sil** kalıcı olarak kaldırır. En fazla 400 kayıt saklanır; fazlasında en eskiler silinir.
 
+## Güncellemeler
+
+Eklenti günde bir kez GitHub'dan `kinefi/konser-takvimi` deposunun son sürümünü sorar. Kurulu sürümden yeniyse WordPress **Eklentiler** ekranında olağan güncelleme bildirimini gösterir ve tek tıkla güncellersiniz; hiçbir şey kendiliğinden kurulmaz. Yalnızca bu depodaki sürümün `konser-takvimi-X.Y.Z.zip` dosyası kabul edilir. İstek, User-Agent başlığında eklenti sürümünü ve site adresini gönderir, başka bir şey göndermez. **Araçlar & Tanılama → Güncellemeyi şimdi denetle** hemen denetler; güncelleme beklerken eklentinin kendi ekranlarında da bir bildirim görünür. Güncelleme yayınlamak için: sürümü artırın, CHANGELOG girişi ekleyin, sonra `git tag vX.Y.Z && git push origin vX.Y.Z` (sürüm akışı ZIP'i oluşturur).
+
 ## Gizlilik
 
 - İstatistikler çerez kullanmaz. Tarayıcının `localStorage` alanına yalnızca ilçe başına günlük bir "sayıldı" işareti (ziyaret ve bilet tıklaması için) yazılır.
 - Quicksand yazı tipi varsayılan olarak Google Fonts'tan yüklenir. Google'a hiç bağlanılmaması için **Ayarlar → Gizlilik & Yazı Tipi** bölümünden kapatın; kartlar sistem yazı tipiyle gösterilir.
+- Günlük güncelleme denetimi `api.github.com` adresine bağlanır ([Güncellemeler](#güncellemeler)).
 - Onay politikanızın (KVKK/GDPR) `localStorage` işaretlerini ve UTM istatistiklerini kapsayıp kapsamadığını ayrıca değerlendirin.
 
 ## Veritabanı Boyutu
@@ -188,4 +193,4 @@ Tüm metinler çevrilebilir (text domain `konser-takvimi`, kaynak dil Türkçe).
 Yeni dil eklemek için `languages/konser-takvimi.pot` dosyasını `languages/konser-takvimi-<yerel>.po` olarak kopyalayın (örn. `de_DE`), çevirin (Poedit kullanılabilir) ve `.mo` dosyasını derleyin: `python3 tools/build-catalog.py --mo-only languages/konser-takvimi-de_DE.po`. Metin ekleyip değiştirdikten sonra şablonu `php tools/extract-strings.php` ile yenileyin.
 
 ## Kod yapısı
-`konser-takvimi.php` yalnızca eklentiyi başlatır. Özellikler `includes/` altındadır: `events-time.php` (saat dilimi ve konser saatleri), `settings.php`, `utm.php`, `stats-recording.php` (tamponlu, kilitli yazma ve takip uç noktası), `reports.php`, `cron.php`, `assets.php`, `schema.php`, `redirect.php`, `calendar.php`, `shortcodes.php`, `blocks.php`, `i18n.php`; yönetim arayüzü `admin-page.php`, `admin-tools.php` ve `includes/admin/` altındaki sekme dosyalarıdır.
+`konser-takvimi.php` yalnızca eklentiyi başlatır. Özellikler `includes/` altındadır: `events-time.php` (saat dilimi ve konser saatleri), `settings.php`, `utm.php`, `stats-recording.php` (tamponlu, kilitli yazma ve takip uç noktası), `reports.php`, `cron.php`, `assets.php`, `schema.php`, `redirect.php`, `calendar.php`, `shortcodes.php`, `blocks.php`, `i18n.php`, `updater.php` (GitHub güncelleme bildirimi); yönetim arayüzü `admin-page.php`, `admin-tools.php` ve `includes/admin/` altındaki sekme dosyalarıdır.
